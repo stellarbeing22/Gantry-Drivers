@@ -1,0 +1,26 @@
+/*
+ * servo.c
+ *
+ *  Created on: May 5, 2026
+ *      Author: stellarbeing22
+ */
+
+#include "helpers/inc/servo.h"
+
+
+
+void servo_write_angle(uint8_t angle)
+{
+    if (angle > 180) angle = 180;
+
+    uint16_t pulse = SERVO_MIN +((uint32_t)angle * (SERVO_MAX - SERVO_MIN)) / 180;
+    TIM3_CCR1 = pulse;
+}
+void pen_up()
+{
+    servo_write_angle(SERVO_PEN_UP);
+}
+void pen_down()
+{
+    servo_write_angle(SERVO_PEN_DOWN);
+}

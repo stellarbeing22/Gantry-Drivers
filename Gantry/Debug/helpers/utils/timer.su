@@ -1,0 +1,4 @@
+../helpers/utils/timer.c:11:6:pwm_init	4	static
+../helpers/utils/timer.c:45:6:delay_init	4	static
+../helpers/utils/timer.c:61:6:delay_us	24	static
+../helpers/utils/timer.c:68:6:delay_ms	16	static

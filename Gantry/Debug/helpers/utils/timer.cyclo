@@ -1,0 +1,4 @@
+../helpers/utils/timer.c:11:6:pwm_init	1
+../helpers/utils/timer.c:45:6:delay_init	1
+../helpers/utils/timer.c:61:6:delay_us	2
+../helpers/utils/timer.c:68:6:delay_ms	2

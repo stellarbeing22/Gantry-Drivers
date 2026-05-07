@@ -1,0 +1,336 @@
+/*
+ * stepper.c
+ *
+ *  Created on: May 5, 2026
+ *      Author: stellarbeing22
+ */
+
+#include<helpers/inc/plotter.h>
+
+
+void initGPIO()
+{
+
+	//Pins Refrences for X direction Stepper
+	GPIO_Handler_t *X_Pins[8] = {
+		&GantryPins.X_DIR, 
+		&GantryPins.X_STEP,
+		&GantryPins.X_MAX,
+		&GantryPins.X_MIN,
+		&GantryPins.X_EN,
+		&GantryPins.X_MICROSTEP0, 
+		&GantryPins.X_MICROSTEP1, 
+		&GantryPins.X_MICROSTEP2
+	};
+
+	//Pins Refrences for Y direction Stepper
+	GPIO_Handler_t *Y_Pins[8] = {
+		&GantryPins.Y_DIR, 
+		&GantryPins.Y_STEP,
+		&GantryPins.Y_MAX,
+		&GantryPins.Y_MIN,
+		&GantryPins.Y_EN,
+		&GantryPins.Y_MICROSTEP0, 
+		&GantryPins.Y_MICROSTEP1, 
+		&GantryPins.Y_MICROSTEP2
+	};
+
+	//Pin Numbers for X Direction Stepper
+	PINS_t X[8] = {
+		PIN_X_DIR,
+		PIN_X_STEP,
+		PIN_X__MAX,
+		PIN_X__MIN,
+		PIN_X_EN,
+		X_micro0,
+		X_micro1,
+		X_micro2
+	};
+
+	//Pin Numbers for Y direction Stepper
+	PINS_t Y[8] = {
+		PIN_Y_DIR,
+		PIN_Y_STEP,
+		PIN_Y__MAX,
+		PIN_Y__MIN,
+		PIN_Y_EN,
+		Y_micro0,
+		Y_micro1,
+		Y_micro2
+	};
+
+
+	GPIO_Handler_t *servo_pin = &GantryPins.SERVO;
+	servo_pin->pGPIOx = GPIOA;
+	servo_pin->GPIO_PinConfig.GPIO_PinNumber = PIN_SERVO;
+	servo_pin->GPIO_PinConfig.GPIO_PinMode = SERVO_MODE;
+	
+	GPIO_init(servo_pin);
+
+	uint8_t max_idx = 2, min_idx = 3;
+
+	for(int i = 0; i < 8; i++)
+	{
+		X_Pins[i]->pGPIOx = STEPPER_X_PORT;
+		X_Pins[i]->GPIO_PinConfig.GPIO_PinNumber = X[i];
+
+		if(i == min_idx || i == max_idx)
+		{
+
+			X_Pins[i]->GPIO_PinConfig.GPIO_PinMode = STEPPER_LIM_MODE;
+			X_Pins[i]->GPIO_PinConfig.GPIO_PU_PD = GPIO_PULLUP;
+		}
+		else
+		{
+			X_Pins[i]->GPIO_PinConfig.GPIO_PinMode = STEPPER_PIN_MODE;
+		}
+
+		GPIO_init(X_Pins[i]);
+	}	
+
+		for(int i = 0; i < 8; i++)
+	{
+		Y_Pins[i]->pGPIOx = STEPPER_Y_PORT;
+		Y_Pins[i]->GPIO_PinConfig.GPIO_PinNumber = Y[i];
+
+		if(i == min_idx || i == max_idx)
+		{
+
+			Y_Pins[i]->GPIO_PinConfig.GPIO_PinMode = STEPPER_LIM_MODE;
+			Y_Pins[i]->GPIO_PinConfig.GPIO_PU_PD = GPIO_PULLUP;
+		}
+		else
+		{
+			Y_Pins[i]->GPIO_PinConfig.GPIO_PinMode = STEPPER_PIN_MODE;
+		}
+		
+		GPIO_init(Y_Pins[i]);
+	}
+
+}
+void enableStepper()
+{
+	 if(CurrentState.enable) return;
+	GPIO_WriteToOutputPin(STEPPER_X_PORT, PIN_X_EN, GPIO_PIN_RESET);
+	GPIO_WriteToOutputPin(STEPPER_Y_PORT, PIN_Y_EN, GPIO_PIN_RESET);
+	CurrentState.enable = true;
+	delay_ms(5);
+}
+void disableStepper()
+{
+	 if(!CurrentState.enable) return;
+	GPIO_WriteToOutputPin(STEPPER_X_PORT, PIN_X_EN, GPIO_PIN_SET);
+	GPIO_WriteToOutputPin(STEPPER_Y_PORT, PIN_Y_EN, GPIO_PIN_SET);
+	CurrentState.enable = false;
+	delay_ms(5);
+}
+
+bool x_min()
+{
+	return !GPIO_ReadFromInputPin(STEPPER_X_PORT,PIN_X__MIN);
+}
+bool x_max()
+{
+	return !GPIO_ReadFromInputPin(STEPPER_X_PORT,PIN_X__MAX);
+}
+bool y_min()
+{
+	return !GPIO_ReadFromInputPin(STEPPER_Y_PORT,PIN_Y__MIN);
+}
+bool y_max()
+{
+	return !GPIO_ReadFromInputPin(STEPPER_Y_PORT,PIN_Y__MAX);
+}
+
+void moveX(uint16_t steps, bool dir)
+{
+	//set diretion
+	GPIO_WriteToOutputPin(STEPPER_X_PORT, PIN_X_DIR, dir);
+
+	//move given steps
+	for(int i = 0; i < steps; i++)
+	{
+		if(stopFlag)break;
+		if(dir == DIRECTION_POS && x_max()) break;
+		if(dir == DIRECTION_NEG && x_min()) break;
+
+		GPIO_WriteToOutputPin(STEPPER_X_PORT, PIN_X_STEP, GPIO_PIN_SET);
+		delay_us(CurrentState.stepDelay);
+		GPIO_WriteToOutputPin(STEPPER_X_PORT, PIN_X_STEP, GPIO_PIN_RESET);
+		delay_us(CurrentState.stepDelay);
+
+		(dir == DIRECTION_POS)?CurrentState.posX++:CurrentState.posX--;
+	}
+}
+void moveY(uint16_t steps, bool dir)
+{
+	//set diretion
+	GPIO_WriteToOutputPin(STEPPER_Y_PORT, PIN_Y_DIR, dir);
+
+	//move given steps
+	for(int i = 0; i < steps; i++)
+	{
+		if(stopFlag)break;
+		if(dir == DIRECTION_POS && y_max()) break;
+		if(dir == DIRECTION_NEG && y_min()) break;
+
+		GPIO_WriteToOutputPin(STEPPER_Y_PORT, PIN_Y_STEP, GPIO_PIN_SET);
+		delay_us(CurrentState.stepDelay);
+		GPIO_WriteToOutputPin(STEPPER_Y_PORT, PIN_Y_STEP, GPIO_PIN_RESET);
+		delay_us(CurrentState.stepDelay);
+
+		(dir == DIRECTION_POS)?CurrentState.posY++:CurrentState.posY--;
+	}
+}
+void setSpeed(uint16_t speed)
+{
+	if(speed < 500 || speed > 1800)return;
+	CurrentState.stepDelay = speed;
+}
+
+
+bool moveto(int16_t x, int16_t y)
+{
+	if(x < 0 || x > X_MAX_STEPS) return false;
+	if(y < 0 || y > Y_MAX_STEPS) return false;
+
+	int16_t dx = 0, dy = 0;
+
+	dx = x - CurrentState.posX;
+	dy = y - CurrentState.posY;
+
+	bool dirX = (dx>0)?DIRECTION_POS:DIRECTION_NEG;
+	bool dirY = (dy>0)?DIRECTION_POS:DIRECTION_NEG;
+
+	moveX(abs(dx), dirX);
+	moveY(abs(dy), dirY);
+
+	return true;
+}
+
+
+bool jogto(int16_t dx, int16_t dy)
+{
+    return moveto(CurrentState.posX + dx, CurrentState.posY + dy);
+}
+
+
+bool bresenham(int16_t x, int16_t y)
+{
+    // Clamp target to bed limits
+    if(x < 0) x = 0;
+    if(x > X_MAX_STEPS) x = X_MAX_STEPS;
+    if(y < 0) y = 0;
+    if(y > Y_MAX_STEPS) y = Y_MAX_STEPS;
+
+    int16_t x1 = CurrentState.posX;
+    int16_t y1 = CurrentState.posY;
+
+    int16_t dx = abs(x - x1);
+    int16_t dy = abs(y - y1);
+
+    bool dirx = (x > x1) ? DIRECTION_POS : DIRECTION_NEG;
+    bool diry = (y > y1) ? DIRECTION_POS : DIRECTION_NEG;
+
+    // Set directions once
+    GPIO_WriteToOutputPin(STEPPER_X_PORT, PIN_X_DIR, dirx);
+    GPIO_WriteToOutputPin(STEPPER_Y_PORT, PIN_Y_DIR, diry);
+
+    int32_t err      = dx - dy;
+    int32_t maxSteps = dx + dy + 2;
+
+    for(int32_t s = 0; s <= maxSteps; s++)
+    {
+        if(stopFlag) return false;
+        if(x1 == x && y1 == y) break;
+
+        int32_t e2  = 2 * err;
+        bool    doX = (e2 > -dy);
+        bool    doY = (e2 <  dx);
+
+        // Limit checks only on axis about to step
+        if(doX)
+        {
+            if(dirx == DIRECTION_POS && x_max()) return false;
+            if(dirx == DIRECTION_NEG && x_min()) return false;
+        }
+        if(doY)
+        {
+            if(diry == DIRECTION_POS && y_max()) return false;
+            if(diry == DIRECTION_NEG && y_min()) return false;
+        }
+
+        // Update error terms
+        if(doX) err -= dy;
+        if(doY) err += dx;
+
+        // Pulse both step pins simultaneously
+        if(doX) GPIO_WriteToOutputPin(STEPPER_X_PORT, PIN_X_STEP, GPIO_PIN_SET);
+        if(doY) GPIO_WriteToOutputPin(STEPPER_Y_PORT, PIN_Y_STEP, GPIO_PIN_SET);
+
+        delay_us(CurrentState.stepDelay);
+
+        GPIO_WriteToOutputPin(STEPPER_X_PORT, PIN_X_STEP, GPIO_PIN_RESET);
+        GPIO_WriteToOutputPin(STEPPER_Y_PORT, PIN_Y_STEP, GPIO_PIN_RESET);
+
+        delay_us(CurrentState.stepDelay);
+
+        // Update local position
+        if(doX) x1 += (dirx == DIRECTION_POS) ? 1 : -1;
+        if(doY) y1 += (diry == DIRECTION_POS) ? 1 : -1;
+    }
+
+    // Sync state at end
+    CurrentState.posX = x;
+    CurrentState.posY = y;
+
+    return true;
+}
+
+
+bool home()
+{
+	uint32_t temp = CurrentState.stepDelay;
+	CurrentState.stepDelay = GO_HOME_SPEED;
+
+	while(!x_min())
+	{
+		if(stopFlag)
+		{
+			CurrentState.stepDelay = temp;
+			return false;
+		}
+		if(x_max()) 
+		{
+			CurrentState.stepDelay = temp;
+			return false;
+		}
+		moveX(1,DIRECTION_NEG);
+	}
+
+	while(!y_min())
+	{
+		if(stopFlag)
+		{
+			CurrentState.stepDelay = temp;
+			return false;
+		}
+		if(y_max())
+		{
+			CurrentState.stepDelay = temp;
+			return false;
+		}
+			moveY(1,DIRECTION_NEG);
+	}
+
+	moveX(HOME_COORDS, DIRECTION_POS);
+	moveY(HOME_COORDS, DIRECTION_POS);
+
+	CurrentState.posX = 0;
+	CurrentState.posY = 0;
+	CurrentState.stepDelay = temp;
+
+	return true;
+
+}
+

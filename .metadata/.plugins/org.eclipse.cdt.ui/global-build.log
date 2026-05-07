@@ -1,0 +1,206 @@
+19:45:56 **** Clean-only build of configuration Debug for project Gantry ****
+make -j16 clean 
+rm -rf ./drivers/src/stm32f103xx_gpio_drivers.cyclo ./drivers/src/stm32f103xx_gpio_drivers.d ./drivers/src/stm32f103xx_gpio_drivers.o ./drivers/src/stm32f103xx_gpio_drivers.su ./drivers/src/stm32f103xx_i2c_drivers.cyclo ./drivers/src/stm32f103xx_i2c_drivers.d ./drivers/src/stm32f103xx_i2c_drivers.o ./drivers/src/stm32f103xx_i2c_drivers.su ./drivers/src/stm32f103xx_spi_drivers.cyclo ./drivers/src/stm32f103xx_spi_drivers.d ./drivers/src/stm32f103xx_spi_drivers.o ./drivers/src/stm32f103xx_spi_drivers.su
+rm -rf ./Startup/startup_stm32f103rbtx.d ./Startup/startup_stm32f103rbtx.o
+rm -rf ./Src/main.cyclo ./Src/main.d ./Src/main.o ./Src/main.su ./Src/syscalls.cyclo ./Src/syscalls.d ./Src/syscalls.o ./Src/syscalls.su ./Src/sysmem.cyclo ./Src/sysmem.d ./Src/sysmem.o ./Src/sysmem.su
+rm -rf Gantry.elf Gantry.list Gantry.map default.size.stdout
+ 
+19:45:57 **** Build of configuration Debug for project Gantry ****
+make -j16 all 
+arm-none-eabi-gcc "../helpers/utils/timer.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/utils/timer.d" -MT"helpers/utils/timer.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/utils/timer.o"
+arm-none-eabi-gcc "../helpers/src/servo.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/src/servo.d" -MT"helpers/src/servo.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/src/servo.o"
+arm-none-eabi-gcc "../helpers/src/stepper.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/src/stepper.d" -MT"helpers/src/stepper.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/src/stepper.o"
+arm-none-eabi-gcc "../helpers/src/uart.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/src/uart.d" -MT"helpers/src/uart.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/src/uart.o"
+arm-none-eabi-gcc "../drivers/src/stm32f103xx_gpio_drivers.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"drivers/src/stm32f103xx_gpio_drivers.d" -MT"drivers/src/stm32f103xx_gpio_drivers.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "drivers/src/stm32f103xx_gpio_drivers.o"
+arm-none-eabi-gcc "../drivers/src/stm32f103xx_i2c_drivers.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"drivers/src/stm32f103xx_i2c_drivers.d" -MT"drivers/src/stm32f103xx_i2c_drivers.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "drivers/src/stm32f103xx_i2c_drivers.o"
+arm-none-eabi-gcc "../drivers/src/stm32f103xx_spi_drivers.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"drivers/src/stm32f103xx_spi_drivers.d" -MT"drivers/src/stm32f103xx_spi_drivers.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "drivers/src/stm32f103xx_spi_drivers.o"
+arm-none-eabi-gcc -mcpu=cortex-m3 -g3 -DDEBUG -c -x assembler-with-cpp -MMD -MP -MF"Startup/startup_stm32f103rbtx.d" -MT"Startup/startup_stm32f103rbtx.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Startup/startup_stm32f103rbtx.o" "../Startup/startup_stm32f103rbtx.s"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Src/syscalls.o"
+arm-none-eabi-gcc "../Src/sysmem.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/sysmem.d" -MT"Src/sysmem.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Src/sysmem.o"
+../helpers/utils/timer.c:8:10: fatal error: helpers/utils/timer.h: No such file or directory
+    8 | #include "helpers/utils/timer.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+../helpers/src/servo.c:8:10: fatal error: helpers/inc/servo.h: No such file or directory
+    8 | #include "helpers/inc/servo.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+../Src/main.c:52:9: fatal error: helpers/inc/plotter.h: No such file or directory
+   52 | #include"helpers/inc/plotter.h"
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+../helpers/src/stepper.c:8:9: fatal error: helpers/inc/plotter.h: No such file or directory
+    8 | #include<helpers/inc/plotter.h>
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [helpers/utils/subdir.mk:19: helpers/utils/timer.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [helpers/src/subdir.mk:25: helpers/src/servo.o] Error 1
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+make: *** [helpers/src/subdir.mk:25: helpers/src/stepper.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+19:47:02 **** Incremental Build of configuration Debug for project Gantry ****
+make -j16 all 
+arm-none-eabi-gcc "../helpers/utils/timer.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/utils/timer.d" -MT"helpers/utils/timer.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/utils/timer.o"
+arm-none-eabi-gcc "../helpers/src/servo.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/src/servo.d" -MT"helpers/src/servo.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/src/servo.o"
+arm-none-eabi-gcc "../helpers/src/stepper.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/src/stepper.d" -MT"helpers/src/stepper.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/src/stepper.o"
+arm-none-eabi-gcc "../helpers/src/uart.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/src/uart.d" -MT"helpers/src/uart.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/src/uart.o"
+arm-none-eabi-gcc "../drivers/src/stm32f103xx_gpio_drivers.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"drivers/src/stm32f103xx_gpio_drivers.d" -MT"drivers/src/stm32f103xx_gpio_drivers.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "drivers/src/stm32f103xx_gpio_drivers.o"
+arm-none-eabi-gcc "../drivers/src/stm32f103xx_i2c_drivers.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"drivers/src/stm32f103xx_i2c_drivers.d" -MT"drivers/src/stm32f103xx_i2c_drivers.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "drivers/src/stm32f103xx_i2c_drivers.o"
+arm-none-eabi-gcc "../drivers/src/stm32f103xx_spi_drivers.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"drivers/src/stm32f103xx_spi_drivers.d" -MT"drivers/src/stm32f103xx_spi_drivers.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "drivers/src/stm32f103xx_spi_drivers.o"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Src/syscalls.o"
+arm-none-eabi-gcc "../Src/sysmem.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/sysmem.d" -MT"Src/sysmem.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Src/sysmem.o"
+../helpers/src/stepper.c:8:9: fatal error: helpers/inc/plotter.h: No such file or directory
+    8 | #include<helpers/inc/plotter.h>
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+../helpers/src/servo.c:8:10: fatal error: helpers/inc/servo.h: No such file or directory
+    8 | #include "helpers/inc/servo.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+../helpers/utils/timer.c:8:10: fatal error: helpers/utils/timer.h: No such file or directory
+    8 | #include "helpers/utils/timer.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [helpers/src/subdir.mk:25: helpers/src/stepper.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [helpers/src/subdir.mk:25: helpers/src/servo.o] Error 1
+make: *** [helpers/utils/subdir.mk:19: helpers/utils/timer.o] Error 1
+In file included from ../Src/main.c:52:
+/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc/plotter.h:94:10: fatal error: helpers/inc/servo.h: No such file or directory
+   94 | #include "helpers/inc/servo.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+19:47:04 **** Incremental Build of configuration Debug for project Gantry ****
+make -j16 all 
+arm-none-eabi-gcc "../helpers/utils/timer.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/utils/timer.d" -MT"helpers/utils/timer.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/utils/timer.o"
+arm-none-eabi-gcc "../helpers/src/servo.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/src/servo.d" -MT"helpers/src/servo.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/src/servo.o"
+arm-none-eabi-gcc "../helpers/src/stepper.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/src/stepper.d" -MT"helpers/src/stepper.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/src/stepper.o"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Src/main.o"
+../helpers/src/stepper.c:8:9: fatal error: helpers/inc/plotter.h: No such file or directory
+    8 | #include<helpers/inc/plotter.h>
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+../helpers/utils/timer.c:8:10: fatal error: helpers/utils/timer.h: No such file or directory
+    8 | #include "helpers/utils/timer.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+../helpers/src/servo.c:8:10: fatal error: helpers/inc/servo.h: No such file or directory
+    8 | #include "helpers/inc/servo.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [helpers/utils/subdir.mk:19: helpers/utils/timer.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [helpers/src/subdir.mk:25: helpers/src/servo.o] Error 1
+make: *** [helpers/src/subdir.mk:25: helpers/src/stepper.o] Error 1
+In file included from ../Src/main.c:52:
+/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc/plotter.h:94:10: fatal error: helpers/inc/servo.h: No such file or directory
+   94 | #include "helpers/inc/servo.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+19:47:58 **** Incremental Build of configuration Debug for project Gantry ****
+make -j16 all 
+arm-none-eabi-gcc "../helpers/utils/timer.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/utils/timer.d" -MT"helpers/utils/timer.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/utils/timer.o"
+arm-none-eabi-gcc "../helpers/src/servo.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/src/servo.d" -MT"helpers/src/servo.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/src/servo.o"
+arm-none-eabi-gcc "../helpers/src/stepper.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/src/stepper.d" -MT"helpers/src/stepper.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/src/stepper.o"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Src/main.o"
+../helpers/utils/timer.c:8:10: fatal error: helpers/utils/timer.h: No such file or directory
+    8 | #include "helpers/utils/timer.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [helpers/utils/subdir.mk:19: helpers/utils/timer.o] Error 1
+make: *** Waiting for unfinished jobs....
+In file included from ../helpers/src/stepper.c:8:
+/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc/plotter.h:94:10: fatal error: helpers/inc/servo.h: No such file or directory
+   94 | #include "helpers/inc/servo.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/stellarbeing22/core/GANTRY/Gantry/helpers/inc/servo.h:11,
+                 from ../helpers/src/servo.c:8:
+/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc/plotter.h:94:10: fatal error: helpers/inc/servo.h: No such file or directory
+   94 | #include "helpers/inc/servo.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+In file included from ../Src/main.c:52:
+/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc/plotter.h:94:10: fatal error: helpers/inc/servo.h: No such file or directory
+   94 | #include "helpers/inc/servo.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [helpers/src/subdir.mk:25: helpers/src/stepper.o] Error 1
+make: *** [helpers/src/subdir.mk:25: helpers/src/servo.o] Error 1
+make: *** [Src/subdir.mk:25: Src/main.o] Error 1
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+19:50:29 **** Incremental Build of configuration Debug for project Gantry ****
+make -j16 all 
+arm-none-eabi-gcc "../helpers/utils/timer.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/utils/timer.d" -MT"helpers/utils/timer.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/utils/timer.o"
+arm-none-eabi-gcc "../helpers/src/servo.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/src/servo.d" -MT"helpers/src/servo.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/src/servo.o"
+arm-none-eabi-gcc "../helpers/src/stepper.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/src/stepper.d" -MT"helpers/src/stepper.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/src/stepper.o"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Src/main.o"
+../helpers/utils/timer.c:61:6: error: conflicting types for 'delay_us'; have 'void(uint16_t)' {aka 'void(short unsigned int)'}
+   61 | void delay_us(uint16_t US)
+      |      ^~~~~~~~
+In file included from ../helpers/utils/timer.c:8:
+../helpers/utils/timer.h:35:6: note: previous declaration of 'delay_us' with type 'void(uint32_t)' {aka 'void(long unsigned int)'}
+   35 | void delay_us(uint32_t US);
+      |      ^~~~~~~~
+make: *** [helpers/utils/subdir.mk:19: helpers/utils/timer.o] Error 1
+make: *** Waiting for unfinished jobs....
+"make -j16 all" terminated with exit code 2. Build might be incomplete.
+19:51:00 **** Incremental Build of configuration Debug for project Gantry ****
+make -j16 all 
+arm-none-eabi-gcc "../helpers/utils/timer.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/utils/timer.d" -MT"helpers/utils/timer.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/utils/timer.o"
+arm-none-eabi-gcc "../helpers/src/servo.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/src/servo.d" -MT"helpers/src/servo.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/src/servo.o"
+arm-none-eabi-gcc "../helpers/src/stepper.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"helpers/src/stepper.d" -MT"helpers/src/stepper.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "helpers/src/stepper.o"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Src/main.o"
+arm-none-eabi-gcc -o "Gantry.elf" @"objects.list"   -mcpu=cortex-m3 -T"/home/stellarbeing22/core/GANTRY/Gantry/STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Gantry.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Gantry.elf
+ 
+arm-none-eabi-size  Gantry.elf 
+arm-none-eabi-objdump -h -S Gantry.elf  > "Gantry.list"
+   text	   data	    bss	    dec	    hex	filename
+   1372	      0	   1568	   2940	    b7c	Gantry.elf
+Finished building: default.size.stdout
+ 
+Finished building: Gantry.list
+ 
+19:51:11 **** Incremental Build of configuration Debug for project Gantry ****
+make -j16 all 
+arm-none-eabi-size  Gantry.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1372	      0	   1568	   2940	    b7c	Gantry.elf
+Finished building: default.size.stdout
+ 
+20:10:05 **** Incremental Build of configuration Debug for project Gantry ****
+make -j16 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Src/main.o"
+arm-none-eabi-gcc -o "Gantry.elf" @"objects.list"   -mcpu=cortex-m3 -T"/home/stellarbeing22/core/GANTRY/Gantry/STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Gantry.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Gantry.elf
+ 
+arm-none-eabi-size  Gantry.elf 
+arm-none-eabi-objdump -h -S Gantry.elf  > "Gantry.list"
+   text	   data	    bss	    dec	    hex	filename
+   1376	      0	   1568	   2944	    b80	Gantry.elf
+Finished building: default.size.stdout
+ 
+Finished building: Gantry.list
+ 
+20:11:14 **** Incremental Build of configuration Debug for project Gantry ****
+make -j16 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DSTM32F103RBTx -DSTM32 -DSTM32F1 -c -I../Inc -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/helpers/utils" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/inc" -I"/home/stellarbeing22/core/GANTRY/Gantry/drivers/src" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Src/main.o"
+arm-none-eabi-gcc -o "Gantry.elf" @"objects.list"   -mcpu=cortex-m3 -T"/home/stellarbeing22/core/GANTRY/Gantry/STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Gantry.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: Gantry.elf
+ 
+arm-none-eabi-size  Gantry.elf 
+arm-none-eabi-objdump -h -S Gantry.elf  > "Gantry.list"
+   text	   data	    bss	    dec	    hex	filename
+   1416	      0	   1568	   2984	    ba8	Gantry.elf
+Finished building: default.size.stdout
+ 
+Finished building: Gantry.list
+ 

@@ -1,0 +1,88 @@
+/*
+ * plotter.h
+ *
+ *  Created on: May 5, 2026
+ *      Author: stellarbeing22
+ */
+
+#ifndef INC_PLOTTER_H_
+#define INC_PLOTTER_H_
+
+#include<stm32f103xx.h>
+#include<stdint.h>
+#include<stdlib.h>
+#include<stdbool.h>
+
+#define STEPPER_PIN_MODE      GPIO_OUT_PP_2
+#define STEPPER_LIM_MODE      GPIO_IN_PU_PD
+#define SERVO_MODE            GPIO_OUT_ALTFN_PP_2
+#define STEPPER_X_PORT        GPIOA
+#define STEPPER_Y_PORT        GPIOB
+#define DIRECTION_POS         1
+#define DIRECTION_NEG         0
+#define GO_HOME_SPEED         800
+#define HOME_COORDS           100
+#define X_MAX_STEPS           2000
+#define Y_MAX_STEPS           2000
+
+//todo: random as of now, change accordingly later
+typedef enum
+{
+ PIN_X_DIR   =  GPIO_Pin_0,
+ PIN_X_STEP  =  GPIO_Pin_1,
+ PIN_X_EN    =  GPIO_Pin_2,
+
+ PIN_Y_DIR   =  GPIO_Pin_0,
+ PIN_Y_STEP  =  GPIO_Pin_1,
+ PIN_Y_EN    =  GPIO_Pin_2,
+
+ X_micro0    =  GPIO_Pin_3,
+ X_micro1    =  GPIO_Pin_4,
+ X_micro2    =  GPIO_Pin_5,
+
+ Y_micro0    =  GPIO_Pin_3,
+ Y_micro1    =  GPIO_Pin_4,
+ Y_micro2    =  GPIO_Pin_5,
+
+ PIN_SERVO   =  GPIO_Pin_10,
+
+ PIN_X__MIN  =  GPIO_Pin_11,
+ PIN_X__MAX  =  GPIO_Pin_12,
+ PIN_Y__MIN  =  GPIO_Pin_13,
+ PIN_Y__MAX  =  GPIO_Pin_14
+}PINS_t;
+
+
+//=============================================================
+//                        STRUCTURES
+//=============================================================
+
+typedef struct state
+{
+    int16_t posX;
+    int16_t posY;
+
+    bool penDown;
+	bool enable;
+
+    uint32_t  stepDelay;
+
+}state;
+
+typedef struct pinDecleration
+{
+
+	GPIO_Handler_t X_DIR, X_STEP, X_EN;
+	GPIO_Handler_t Y_DIR, Y_STEP, Y_EN;
+
+	GPIO_Handler_t X_MICROSTEP0,X_MICROSTEP1,X_MICROSTEP2;
+	GPIO_Handler_t Y_MICROSTEP0,Y_MICROSTEP1,Y_MICROSTEP2;
+
+	GPIO_Handler_t SERVO;
+
+	GPIO_Handler_t X_MIN, X_MAX;
+	GPIO_Handler_t Y_MIN, Y_MAX;
+
+}pinDecleration;
+
+#endif /* INC_PLOTTER_H_ */

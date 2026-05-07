@@ -1,0 +1,14 @@
+../helpers/src/stepper.c:11:6:initGPIO	7
+../helpers/src/stepper.c:111:6:enableStepper	2
+../helpers/src/stepper.c:119:6:disableStepper	2
+../helpers/src/stepper.c:128:6:x_min	1
+../helpers/src/stepper.c:132:6:x_max	1
+../helpers/src/stepper.c:136:6:y_min	1
+../helpers/src/stepper.c:140:6:y_max	1
+../helpers/src/stepper.c:145:6:moveX	8
+../helpers/src/stepper.c:165:6:moveY	8
+../helpers/src/stepper.c:185:6:setSpeed	3
+../helpers/src/stepper.c:192:6:moveto	5
+../helpers/src/stepper.c:212:6:jogto	1
+../helpers/src/stepper.c:218:6:bresenham	27
+../helpers/src/stepper.c:291:6:home	7

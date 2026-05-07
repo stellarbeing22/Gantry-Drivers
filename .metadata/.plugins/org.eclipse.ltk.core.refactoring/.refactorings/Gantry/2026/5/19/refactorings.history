@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;Gantry/helpers/int&apos; to &apos;inc&apos;" description="Rename resource &apos;int&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="helpers/int" name="inc" stamp="1777972969964" updateReferences="true"/>
+</session>
